@@ -2,6 +2,7 @@
 import { compressFile, decompressFile } from "./bz2api.js";
 // ── State ────────────────────────────────────────────────────────────────
 
+let inProgressMode = false; // true when the 'In progress' list is displayed
 let currentVol = null; // { vol, url } — set when a volume is open
 const CACHE_NAME = 'nexplay-zips-v1';
 const META_KEY = 'nexplay-vol-info'; // localforage key for volume metadata
@@ -17,8 +18,9 @@ const msg = {
     sortFIL: "Sort by Filename",
     sortTIT: "Sort by Title",
     chooseVol: "Choose a collection",      
-    sortlab: "Available: Filename or Title sorting"
-
+    sortlab: "Available: Filename or Title sorting",
+    inprog: "In progress",
+    noInprog: "No games in progress"
   },
   fr: {
     crosswords: "Mots-Croisés",
@@ -31,7 +33,9 @@ const msg = {
     sortFIL: "Trier par fichier",
     sortTIT: "Trier par titre",
     chooseVol: "Choix d'un Volume",      
-    sortlab: "Tri par nom de fich ou par titre"
+    sortlab: "Tri par nom de fich ou par titre",
+    inprog: "En cours",
+    noInprog: "Aucune grille en cours"
   }
 };
 
@@ -441,6 +445,7 @@ function updateVolumeSticker(sticker, vol) {
 }
 
 function openVolume(vol) {
+    inProgressMode = false;
     const url = `crosswords/${vol.zipname}`;
     currentVol = { vol, url };
 
@@ -466,6 +471,7 @@ function openVolume(vol) {
 
 async function goBackToVolumes() {
     currentVol = null;
+    inProgressMode = false;
 
     // Hide refresh button
     document.getElementById('btn-refresh').style.display = 'none';
@@ -490,6 +496,7 @@ async function goBackToVolumes() {
     loading.style.display = 'none'; // will be shown if needed
 
     statusMap = await getStatusByFilename(); // load existing status from localStorage
+    updateInProgressBtn();
     loadVolumes();
 }
 
@@ -619,7 +626,7 @@ function createPuzSticker(puz, volname) {
     const sticker = document.createElement('div');
     sticker.className = 'file-sticker';
 
-    const currentVolTitle = currentVol.vol.volname;
+    const currentVolTitle = volname;
     let stat = 0; // Default to unplayed
     const unplayed = msg[window.currentLang]?.statunpl ?? msg.en.statunpl;
     const inprogress = msg[window.currentLang]?.statinp ?? msg.en.statinp;
@@ -681,8 +688,11 @@ function escapeHtml(str) {
 
 let sortOrder = 'date';
 async function refreshVolume(sortOrder = 'asc') {
-    if (!currentVol) return;
+    if (!currentVol && !inProgressMode) return;
     statusMap = await getStatusByFilename();
+    updateInProgressBtn();
+    if (inProgressMode) { loadInProgress(); return; }
+    if (!currentVol) return;
     loadVolume(currentVol.url, currentVol.vol.volname, sortOrder = sortOrder);
 }
 
@@ -707,10 +717,112 @@ btn.addEventListener('click', () => {
     refreshVolume(sortOrder);    
 });
 
+// ── In-progress games ────────────────────────────────────────────────────
+
+function countInProgress() {
+    return Object.values(statusMap).filter(v => v && v.status === 1).length;
+}
+
+function updateInProgressBtn() {
+    const btn = document.getElementById('btn-inprogress');
+    if (!btn) return;
+    const n = countInProgress();
+    const label = msg[window.currentLang]?.inprog ?? msg.en.inprog;
+    btn.textContent = `${label} (${n})`;
+    btn.disabled = (n === 0);
+}
+
+async function openInProgress() {
+    if (countInProgress() === 0) return;
+    inProgressMode = true;
+    currentVol = null;
+    const label = msg[window.currentLang]?.inprog ?? msg.en.inprog;
+
+    document.getElementById('breadcrumb-sep').style.display = '';
+    const bc = document.getElementById('breadcrumb-current');
+    bc.textContent = label;
+    bc.style.display = '';
+    bc.classList.add('active');
+
+    const bcVols = document.getElementById('breadcrumb-volumes');
+    bcVols.classList.remove('active');
+    bcVols.style.cursor = 'pointer';
+    bcVols.onclick = goBackToVolumes;
+
+    document.getElementById('page-title').textContent = label;
+    document.getElementById('stats-files').textContent = '';
+    document.getElementById('btn-refresh').style.display = '';
+    document.getElementById('btn-resort').style.display = 'none';
+
+    loadInProgress();
+}
+
+async function loadInProgress() {
+    const fileGrid = document.getElementById('file-grid');
+    const loading = document.getElementById('loading');
+    fileGrid.innerHTML = '';
+    loading.textContent = 'Loading...';
+    loading.style.display = '';
+
+    try {
+        // voltitle -> [filenames] for games in progress
+        const wanted = {};
+        for (const [fname, v] of Object.entries(statusMap)) {
+            if (v && v.status === 1) (wanted[v.voltitle] ||= new Set()).add(fname);
+        }
+
+        // find the zip matching each volume title
+        const data = await (await fetch('volumes.json')).json();
+        const allMeta = await loadVolMeta();
+        const found = [];
+        for (const zipname of data.volumes) {
+            const volname = (allMeta[zipname] || {}).volname || zipname.replace(/\.zip$/i, '');
+            if (wanted[volname]) found.push({ zipname, volname, names: wanted[volname] });
+        }
+
+        const puzzles = [];
+        for (const f of found) {
+            const resp = await fetch(`crosswords/${f.zipname}`);
+            if (!resp.ok) continue;
+            const zip = await JSZip.loadAsync(await resp.blob());
+            for (const p of await processZip(zip)) {
+                if (f.names.has(p.path.split('/').pop())) puzzles.push({ puz: p, volname: f.volname });
+            }
+        }
+        puzzles.sort((a, b) => (a.puz.title || '').toLowerCase().localeCompare((b.puz.title || '').toLowerCase()));
+
+        loading.style.display = 'none';
+        if (!inProgressMode) return; // user navigated away meanwhile
+        fileGrid.innerHTML = '';
+        if (!puzzles.length) {
+            const m = msg[window.currentLang]?.noInprog ?? msg.en.noInprog;
+            fileGrid.innerHTML = `<div class="no-files">${m}</div>`;
+            return;
+        }
+        const cw = msg[window.currentLang]?.crosswords ?? msg.en.crosswords;
+        document.getElementById('stats-files').textContent = `${cw}: ${puzzles.length}`;
+        for (const { puz, volname } of puzzles) fileGrid.appendChild(createPuzSticker(puz, volname));
+    } catch (err) {
+        loading.textContent = 'Error: ' + err.message;
+        console.error('In-progress loading error:', err);
+    }
+}
+
+document.getElementById('btn-inprogress').addEventListener('click', openInProgress);
+
+// Games are played in another tab: resync when we regain focus
+document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState !== 'visible') return;
+    statusMap = await getStatusByFilename();
+    updateInProgressBtn();
+    if (inProgressMode) loadInProgress();
+});
+
 // ── Boot ─────────────────────────────────────────────────────────────────
 let statusMap = {};
 
 (async () => {
     statusMap = await getStatusByFilename();
+    updateInProgressBtn();
     loadVolumes();
 })();

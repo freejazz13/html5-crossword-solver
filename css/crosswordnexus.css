@@ -187,12 +187,13 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 .cw-puzzle-container {
   position: relative;
-  display: flex;
+  /*display: flex;*/
   flex-direction: column;
   align-items: center;
   justify-content: center;
   width: 100%;
   margin: 0 auto;
+  display: none;
 }
 
 .cw-top-text {

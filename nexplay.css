@@ -31,6 +31,31 @@ header {
     gap: 6px;
     margin-bottom: 8px;
     font-size: 13px;
+    position: relative;
+    min-height: 26px;
+}
+
+.inprogress-btn {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    height: 26px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+    background: #f2994a;
+    border: none;
+    border-radius: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.inprogress-btn:hover:not(:disabled) { background: #e08536; }
+.inprogress-btn:disabled {
+    background: #dfe3e8;
+    color: #aab0b8;
+    cursor: default;
 }
 
 .breadcrumb-item {
@@ -251,6 +276,7 @@ header > :not(.header-actions) {
     position: absolute;
     top: 0;
     right: 0;
+    z-index: 2; /* stay above the (position:relative) breadcrumb */
     display: flex;
     gap: 8px;
     padding-top: 4px;
@@ -298,6 +324,18 @@ header > :not(.header-actions) {
     }
     .action-btn {
         padding: 4px 10px;
+        font-size: 12px;
+    }
+    /* In flow instead of centered-absolute, so it can't overlap the breadcrumb text */
+    .breadcrumb {
+        flex-wrap: wrap;
+    }
+    .inprogress-btn {
+        position: static;
+        transform: none;
+        margin-left: auto;
+        flex: 0 0 auto;
+        padding: 0 10px;
         font-size: 12px;
     }
      .file-status {

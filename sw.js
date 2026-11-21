@@ -1,5 +1,5 @@
 // CRITICAL: You MUST change this string (e.g., v3, v4) every time you deploy a new update!
-const CACHE_NAME = "nexplay-2026-10-16-2592168";
+const CACHE_NAME = "nexplay-2026-12-12-2451731";
 
 const ASSETS = [
   "/",
@@ -22,8 +22,34 @@ const ASSETS = [
   "/images/xw-solve-icon-512.png",
   "/images/nexplay.svg",
   "/images/nexus2.png",
-  "/volumes.json"
+  "/volumes.json",
+  "/help/aide.html",
+  "/help/aide-bureau.html",
+  "/help/aide-mobile.html",
+  "/help/aide.css",
+  "/help/img/volumes.png",
+  "/help/img/crosswords.png",
+  "/help/img/qr-export.png",
+  "/help/img/desktop-main.png",
+  "/help/img/desktop-check-menu.png",
+  "/help/img/desktop-reveal-menu.png",
+  "/help/img/desktop-settings.png",
+  "/help/img/mobile-main.png",
+  "/help/img/mobile-drawer.png",
+  "/help/img/mobile-list.png",
+  "/help/img/mobile-settings.png"
 ];
+
+// Chrome refuses to serve a response flagged `redirected` to a navigation
+// (Cloudflare Pages 308-redirects /x.html -> /x). Re-wrap it so the flag is gone.
+async function clean(response) {
+  if (!response.redirected) return response;
+  return new Response(await response.blob(), {
+    status: response.status,
+    statusText: response.statusText,
+    headers: response.headers
+  });
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
@@ -31,7 +57,7 @@ self.addEventListener("install", (event) => {
     for (const url of ASSETS) {
       try {
         const response = await fetch(url);
-        if (response.ok) await cache.put(url, response);
+        if (response.ok) await cache.put(url, await clean(response));
       } catch (e) {
         console.warn(`Failed to pre-cache: ${url}`);
       }
@@ -63,8 +89,12 @@ self.addEventListener("fetch", (event) => {
     event.respondWith((async () => {
       try {
         const response = await fetch(req);
-        if (response.ok && !response.redirected) return response;
+        // opaqueredirect: hand it back untouched and let the browser follow it
+        if (response.type === "opaqueredirect") return response;
+        if (response.ok) return await clean(response);
       } catch {}
+      const exact = await caches.match(req, { ignoreSearch: true }); // ex. pages d'aide hors ligne
+      if (exact) return exact;
       const cached = await caches.match("/");
       return cached || caches.match("/nexplay");
     })());
