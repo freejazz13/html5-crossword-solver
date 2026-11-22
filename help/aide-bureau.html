@@ -118,7 +118,7 @@
   <p>Écrit la bonne lettre / le bon mot / toute la grille. La grille entière se révèle via le menu.</p>
 
   <h3>Les raccourcis « lettre » et « mot »</h3>
-  <p>Pour aller vite sans passer par la souris, trois raccourcis clavier révèlent la solution — <strong>avec ou sans pénalité dans les statistiques</strong> :</p>
+  <p>Pour aller vite sans passer par la souris, trois raccourcis clavier révèlent la solution — <strong>avec ou sans pénalité dans les statistiques</strong>. Les touches ci-dessous sont les valeurs <em>par défaut</em> ; vous pouvez les changer (voir <a href="#raccourcis-aides">Options</a>) :</p>
   <div class="table-scroll"><table>
     <tr><th style="width:34%">Raccourci</th><th>Effet</th><th class="c">Compté dans « Révélés » ?</th></tr>
     <tr><td><kbd>Inser</kbd></td><td>Révèle la <strong>lettre</strong> de la case active.</td><td class="c"><span class="pill cheat">Oui</span></td></tr>
@@ -127,7 +127,7 @@
   </table></div>
   <div class="note">
     <strong>À quoi sert <kbd>Maj</kbd> + <kbd>Inser</kbd> ?</strong> Vous connaissez un mot mais ne voulez pas le taper (nom long, mot déjà vu ailleurs…) : ce raccourci le saisit pour vous <em>sans</em> vous compter une triche. À utiliser honnêtement !<br>
-    Votre clavier n'a pas de touche <kbd>Inser</kbd> (ordinateurs portables) ? Utilisez alors le menu <em>Révéler</em>.
+    Votre clavier n'a pas de touche <kbd>Inser</kbd> (ordinateurs portables) ? <strong>Redéfinissez ces trois raccourcis</strong> dans <a href="#raccourcis-aides">Options › Raccourcis clavier des aides</a>, ou utilisez le menu <em>Révéler</em>.
   </div>
   <p>Un mot qui contient déjà des lettres justes ne compte que pour les lettres qui étaient fausses ou vides.</p>
 
@@ -146,7 +146,7 @@
 
   <!-- ===================================================== -->
   <h2 id="options">6. Les options (Préférences)</h2>
-  <p>Cliquez sur <strong>⚙️ Options</strong> : la fenêtre « Préférences » s'ouvre. Chaque réglage est <strong>enregistré immédiatement</strong> et conservé d'une grille à l'autre. Le clavier est désactivé pendant que la fenêtre est ouverte.</p>
+  <p>Cliquez sur <strong>⚙️ Options</strong> : la fenêtre « Préférences » s'ouvre. Chaque réglage est <strong>enregistré immédiatement</strong> et conservé d'une grille à l'autre.</p>
   <figure>
     <img src="img/desktop-settings.png" alt="Fenêtre Préférences avec toutes les options" loading="lazy">
     <figcaption>La fenêtre « Préférences » (bouton <em>Close</em> ou ✕ pour la fermer).</figcaption>
@@ -179,6 +179,26 @@
     <li><strong>Mot suivant</strong> : va toujours au mot suivant dans l'ordre des définitions.</li>
     <li><strong>Mot suivant non résolu</strong> (par défaut) : saute les mots déjà complets.</li>
   </ul>
+
+  <h3 id="raccourcis-aides">Raccourcis clavier des aides <span class="pill">redéfinissables</span></h3>
+  <p>Sur un ordinateur portable, les combinaisons <kbd>Inser</kbd>, <kbd>Ctrl</kbd>+<kbd>Inser</kbd> et <kbd>Maj</kbd>+<kbd>Inser</kbd> sont souvent difficiles à produire. Ce bloc d'options permet de choisir <strong>vous-même</strong> la touche de chacune des trois aides :</p>
+  <div class="table-scroll"><table>
+    <tr><th>Réglage</th><th>Valeur par défaut</th><th class="c">Compté dans « Révélés » ?</th></tr>
+    <tr><td>Révéler la lettre</td><td><kbd>Inser</kbd></td><td class="c"><span class="pill cheat">Oui</span></td></tr>
+    <tr><td>Révéler le mot</td><td><kbd>Ctrl</kbd>+<kbd>Inser</kbd></td><td class="c"><span class="pill cheat">Oui</span></td></tr>
+    <tr><td>Révéler le mot, sans compter</td><td><kbd>Maj</kbd>+<kbd>Inser</kbd></td><td class="c"><span class="pill safe">Non</span></td></tr>
+  </table></div>
+  <ol class="steps">
+    <li>Cliquez dans la case du raccourci à modifier (elle affiche la combinaison actuelle).</li>
+    <li><strong>Appuyez sur la combinaison voulue</strong> (par exemple <kbd>F2</kbd>, ou <kbd>Ctrl</kbd>+<kbd>G</kbd>) : elle est enregistrée immédiatement et conservée d'une grille à l'autre.</li>
+    <li>Le bouton <strong>Rétablir les valeurs par défaut</strong> remet les trois raccourcis d'origine.</li>
+  </ol>
+  <p><strong>Combinaisons acceptées :</strong></p>
+  <ul>
+    <li>les touches <kbd>Inser</kbd>, <kbd>F2</kbd>–<kbd>F4</kbd>, <kbd>F6</kbd>–<kbd>F10</kbd>, <kbd>Page↑</kbd>, <kbd>Page↓</kbd>, seules ou avec <kbd>Maj</kbd> ;</li>
+    <li>toute touche combinée avec <kbd>Ctrl</kbd>, <kbd>Alt</kbd> (ou <kbd>⌘</kbd>), sauf les combinaisons réservées au navigateur ou au jeu (<kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>V</kbd>, <kbd>W</kbd>, <kbd>R</kbd>, <kbd>Ctrl</kbd>+<kbd>.</kbd>…).</li>
+  </ul>
+  <p>Une lettre seule (ou avec <kbd>Maj</kbd>) est refusée, car elle sert à écrire dans la grille ; une combinaison déjà attribuée à une autre aide est refusée aussi. Un message rouge en indique la raison. Ce bloc disparaît si « Désactiver tout moyen d'aide » est coché, et n'existe pas sur mobile.</p>
 
   <h3>Divers</h3>
   <div class="table-scroll"><table>
