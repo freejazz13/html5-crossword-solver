@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aide NexPlay — Sur ordinateur</title>
+  <title>Aide — Jouer sur ordinateur</title>
   <link rel="icon" type="image/svg+xml" href="../images/nexplay.svg">
   <link rel="stylesheet" href="aide.css">
 </head>
@@ -12,7 +12,7 @@
   <div class="wrap">
     <div class="brand"><a href="../nexplay.html">🧩 NexPlay · Aide</a></div>
     <nav class="tabs" aria-label="Pages d'aide">
-      <a href="aide.html">Fonctionnement général</a>
+      <a href="aide.html">Fonctionnement</a>
       <a href="aide-bureau.html" aria-current="page">Ordinateur</a>
       <a href="aide-mobile.html">Mobile / tablette</a>
     </nav>
@@ -21,10 +21,10 @@
 
 <main class="wrap">
   <h1>🖥️ Jouer sur ordinateur</h1>
-  <p class="lead">Clavier, souris, options et aides à la résolution. Sur un écran large, la grille est à gauche et les définitions (horizontales / verticales) à droite.</p>
+  <p class="lead">Navigateurs: Firefoxi, Chrome (<em>NB: Safari non testé: pas d'appareil Apple</em>) . Avec clavier, souris/pad. Les options et aides à la résolution. Les raccourcis clavier pour éviter la souris.</p>
 
   <div class="toc">
-    <strong>Sur cette page</strong>
+    <strong>Sommaire</strong>
     <ol>
       <li><a href="#ecran">L'écran de jeu</a></li>
       <li><a href="#clavier">Raccourcis clavier</a></li>
@@ -44,7 +44,7 @@
   </figure>
   <ul>
     <li><strong>En haut</strong> : titre, auteur, taille, et la ligne de <a href="#stats">statistiques</a> (<em>Révélés / Erreurs / Avancement</em>). À droite, le mot en cours avec ses lettres déjà trouvées (<code>PILOTE__</code>).</li>
-    <li><strong>Barre de boutons</strong> : <em>Autosave</em> (si un serveur est disponible), <em>Vérif. auto</em>, menus <em>Grille</em>, <em>Vérifier</em>, <em>Révéler</em>, <em>Options</em>, et le <em>chrono</em>.</li>
+    <li><strong>Barre de boutons</strong> : <em>Vérif. auto</em>, menus <em>Grille</em>, <em>Vérifier</em>, <em>Révéler</em>, <em>Options</em>, et le <em>chrono</em>.</li>
     <li><strong>Bandeau de définition</strong> sous les boutons : la définition du mot en cours.</li>
     <li>Cliquer sur une définition dans la liste de droite sélectionne le mot correspondant.</li>
   </ul>
@@ -62,33 +62,29 @@
   <!-- ===================================================== -->
   <h2 id="clavier">2. Raccourcis clavier</h2>
 
-  <h3>Écrire et corriger</h3>
+  <h3>Écrire, corriger... tricher :-)</h3>
   <div class="table-scroll"><table>
     <tr><th style="width:34%">Touche</th><th>Effet</th></tr>
-    <tr><td><kbd>A</kbd> … <kbd>Z</kbd></td><td>Écrit la lettre (en majuscule) dans la case active puis passe à la suivante. Pas besoin de taper les accents ni les cédilles : tapez <kbd>E</kbd> pour É, È, Ê…<br>Selon l'option <em>Ignorer les cases remplies</em>, le curseur saute les lettres déjà écrites. Avec <em>Vérif. auto</em>, une lettre fausse reste affichée en erreur et le curseur ne bouge pas.</td></tr>
+    <tr><td><kbd>A</kbd> … <kbd>Z</kbd></td><td>Écrit la lettre (en majuscule) dans la case active puis passe à la suivante<br>Selon l'option <em>Ignorer les cases remplies</em>, le curseur saute les lettres déjà écrites. Avec <em>Vérif. auto</em>, une lettre fausse reste affichée en erreur et le curseur ne bouge pas.</td></tr>
     <tr><td><kbd>⌫</kbd> Retour arrière</td><td>Efface la case active <strong>puis recule</strong> d'une case.</td></tr>
     <tr><td><kbd>Suppr</kbd></td><td>Efface la case active <strong>sans bouger</strong>.</td></tr>
     <tr><td><kbd>Espace</kbd></td><td>Selon l'option « Touche ESPACE » : <em>efface la case et avance</em> (par défaut) ou <em>change de direction</em> (horizontal ⇄ vertical).</td></tr>
+    <tr><th style="width:34%">Aides</th><th>Ces 3 raccourcis peuvent être désactivés via le menu option</th></tr>
+    <tr><td><kbd>Inser</kbd></td><td>Révèle la <strong>lettre</strong> de la case active.</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>Inser</kbd></td><td>Révèle le <strong>mot</strong> en cours. Compte comme révélé</td></tr>
+    <tr><td><kbd>⇧ Maj</kbd> + <kbd>Inser</kbd></td><td>Révèle le <strong>mot</strong> en cours, « accélérateur de frappe » si vous êtes sûr de vous. (ne compte pas comme révélé)</td></tr>
   </table></div>
 
   <h3>Se déplacer</h3>
   <div class="table-scroll"><table>
     <tr><th style="width:34%">Touche</th><th>Effet</th></tr>
-    <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td>Déplace la case active d'une case. Les cases noires sont franchies. Si la flèche est perpendiculaire au mot en cours, le sens de saisie change ; la case active bouge ou non selon l'option « Au changement de direction avec les flèches ».</td></tr>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td>Se déplacer dans la grille.</td></tr>
     <tr><td><kbd>⇧ Maj</kbd> + flèche</td><td>Saute directement au <strong>mot suivant</strong> dans la direction de la flèche.</td></tr>
     <tr><td><kbd>Tab</kbd> ou <kbd>Entrée</kbd></td><td>Passe au <strong>mot suivant</strong> (ou au prochain mot <em>non résolu</em>, selon l'option « Touche TAB »).</td></tr>
     <tr><td><kbd>⇧ Maj</kbd> + <kbd>Tab</kbd> (ou + <kbd>Entrée</kbd>)</td><td>Revient au <strong>mot précédent</strong>.</td></tr>
     <tr><td><kbd>Début</kbd> / <kbd>Fin</kbd></td><td>Va à la <strong>première</strong> / <strong>dernière</strong> case du mot en cours.</td></tr>
   </table></div>
-  <div class="tip">Astuce : <kbd>Entrée</kbd> et <kbd>Tab</kbd> ont exactement le même effet ; utilisez la touche la plus proche de votre main.</div>
 
-  <h3>Divers</h3>
-  <div class="table-scroll"><table>
-    <tr><th style="width:34%">Touche</th><th>Effet</th></tr>
-    <tr><td><kbd>⇧ Maj</kbd> + <kbd>Échap</kbd></td><td>Pause / reprise du chrono (même effet qu'un clic sur le chrono).</td></tr>
-    <tr><td><kbd>Ctrl</kbd> + <kbd>.</kbd> (ou <kbd>⌘</kbd> + <kbd>.</kbd>)</td><td>Ajoute / retire un cercle sur la case active (utile pour marquer une lettre).</td></tr>
-    <tr><td><em>Grilles « sans diagramme »</em></td><td><kbd>.</kbd> pose ou enlève une case noire ; <kbd>Espace</kbd> change la direction ; les flèches imposent la direction. (Seulement pour ce type de grille.)</td></tr>
-  </table></div>
 
   <!-- ===================================================== -->
   <h2 id="souris">3. Souris</h2>
@@ -101,7 +97,7 @@
 
   <!-- ===================================================== -->
   <h2 id="aides">4. Aides : vérifier et révéler</h2>
-  <p>Deux familles d'aides existent. Elles apparaissent dans la barre de boutons <em>(sauf si vous avez choisi « Désactiver tout moyen d'aide »)</em>.</p>
+  <p>Deux familles d'aides existent. Elles apparaissent dans la barre de boutons <em><strong>(sauf si vous avez choisi « Désactiver tout moyen d'aide »)</strong> </em>.</p>
 
   <div class="side">
     <figure>
@@ -209,7 +205,7 @@
   <p>Le <strong>chrono</strong> en haut à droite compte le temps de jeu effectif. À la fin de la grille, un message de félicitations indique votre temps.</p>
 
   <footer>
-    <a href="../nexplay.html">← Retour aux mots croisés</a> ·
+    <a href="../nexplay">← Retour aux mots croisés</a> ·
     <a href="aide.html">Fonctionnement général</a> ·
     <a href="aide-mobile.html">Aide mobile</a>
   </footer>

@@ -12,7 +12,7 @@
   <div class="wrap">
     <div class="brand"><a href="../nexplay.html">🧩 NexPlay · Aide</a></div>
     <nav class="tabs" aria-label="Pages d'aide">
-      <a href="aide.html" aria-current="page">Fonctionnement général</a>
+      <a href="aide.html" aria-current="page">Fonctionnement</a>
       <a href="aide-bureau.html">Ordinateur</a>
       <a href="aide-mobile.html">Mobile / tablette</a>
     </nav>
@@ -20,19 +20,30 @@
 </header>
 
 <main class="wrap">
-  <h1>Fonctionnement général</h1>
-  <p class="lead">Comment sont organisés les mots croisés, comment reprendre une grille là où vous l'avez laissée, et comment transférer votre progression d'un appareil à un autre.</p>
+  <h1>Fonctionnement</h1>
+  <p class="lead">Présentation<br>
+  Ce programme est adapté (clone) du player open source d'Alex Boisvert.
+  <a href="https://github.com/crosswordnexus/html5-crossword-solver" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+  </svg>
+  <span>View on GitHub</span>
+</a>
+. D'orientation anglo-saxonne, des adaptations et améliorations ont été faites pour prendre en compte les particularités des mots-croisés Français.<br>
+  
+  Je vous propose plusieurs recueils, la page d'accueil présente l'ensemble des volumes disponibles. En cliquant l'un d'eux, vous accédez à l'ensemble des grilles le composant.
+  Vous pourrez ainsi ouvrir des grilles, les reprendre ultérieurement, transférer d'un appareil à un autre.<br> Jeu possible sur PC / MOBILE.  Spécificités sur les deux types d'appareils, consulter ces pages dédiées:</p>
 
   <div class="cards">
-    <a class="card" href="aide-bureau.html"><div class="ico">🖥️</div><h3>Sur PC (portable, tour)</h3><p>Raccourcis clavier, flèches, Tab, options, aides « lettre » et « mot ».</p></a>
-    <a class="card" href="aide-mobile.html"><div class="ico">📱</div><h3>Sur mobile / tablette</h3><p>Clavier virtuel, touches spéciales, mode liste / grille, statistiques.</p></a>
+    <a class="card" href="aide-bureau.html"><div class="ico">🖥️</div><h3>Sur PC (portable, tour)</h3><p>Raccourcis clavier, options, aides etc....</p></a>
+    <a class="card" href="aide-mobile.html"><div class="ico">📱</div><h3>Sur mobile / tablette</h3><p>Clavier virtuel, touches spéciales, mode liste / grille etc...</p></a>
   </div>
 
   <div class="toc">
     <strong>Sur cette page</strong>
     <ol>
       <li><a href="#organisation">Recueils et mots croisés</a></li>
-      <li><a href="#statuts">Les pastilles d'avancement</a></li>
+      <li><a href="#statuts">L'état d'avancement</a></li>
       <li><a href="#hors-ligne">Jouer hors connexion</a></li>
       <li><a href="#sauvegarde">Où est enregistrée ma progression ?</a></li>
       <li><a href="#export">Exporter (fichier ou cloud + QR code)</a></li>
@@ -44,10 +55,10 @@
 
   <!-- ===================================================== -->
   <h2 id="organisation">1. Recueils et mots croisés</h2>
-  <p>Les grilles sont rangées en deux niveaux :</p>
+  <p>Deux écrans :</p>
   <ol class="steps">
-    <li><strong>Le choix d'un recueil</strong> (page d'accueil). Chaque vignette est un <em>volume</em> : un titre (« Telerama 2020 », « New York Times 1995 »…), le nombre de mots croisés qu'il contient et le nom du fichier d'archive (<code>.zip</code>).</li>
-    <li><strong>Le choix d'un mot croisé</strong> dans le recueil ouvert. Chaque vignette indique le titre, l'auteur, la taille de la grille (ex. <code>15x15</code>), le nom du fichier et votre avancement.</li>
+    <li><strong>Le choix d'un recueil</strong> (page d'accueil). Chaque vignette est un <em>Recueil</em> : un titre (« Telerama 2020 », « 100% Laclos »…), le nombre de mots croisés qu'il contient et le nom du fichier d'archive (<code>.zip</code>).</li>
+    <li><strong>Le choix d'un mot croisé</strong> dans le recueil ouvert. Chaque vignette indique le titre, l'auteur, la taille de la grille (ex. <code>15x15</code>), le nom du fichier et votre avancement. <span style="background-color: #FF0808;">Couleur rouge = grille terminée.</span> <span style="background-color: #60D1F0;">Couleur Bleue = Grille en cours.</span></li>
   </ol>
 
   <figure>
@@ -67,7 +78,7 @@
     <tr><th>Bouton</th><th>Rôle</th></tr>
     <tr><td><strong>↺ Rafraîchir</strong></td><td>Met à jour l'avancement de toutes les grilles (utile après avoir joué dans un autre onglet, ou après un import).</td></tr>
     <tr><td><strong>Trier par titre</strong> / <strong>Trier par fichier</strong></td><td>Bascule entre le tri par nom de fichier (ordre d'origine du recueil) et le tri alphabétique par titre.</td></tr>
-    <tr><td><strong>Exporter</strong> / <strong>Importer</strong></td><td>Sauvegarde et restauration de votre progression — voir <a href="#export">plus bas</a>.</td></tr>
+    <tr><td><strong>Exporter</strong> / <strong>Importer</strong></td><td>Sauvegarde et restauration de vos mots-croisés — voir <a href="#export">plus bas</a>.</td></tr>
     <tr><td><strong>Aide</strong></td><td>Cette aide.</td></tr>
   </table></div>
 
@@ -84,13 +95,12 @@
   <h2 id="hors-ligne">3. Jouer hors connexion</h2>
   <p>Au premier chargement, les archives des recueils sont copiées dans le navigateur ; une mention <span style="color:#27ae60">✓ cached</span> apparaît sur les vignettes concernées. Ensuite, vous pouvez jouer <strong>sans Internet</strong> (en avion, dans le train…).</p>
   <ul>
-    <li>Sur ordinateur et sur mobile, vous pouvez aussi <em>installer l'application</em> (menu du navigateur : « Installer… » ou « Ajouter à l'écran d'accueil »).</li>
     <li>Seules les fonctions qui ont besoin du réseau sont indisponibles hors connexion : l'<strong>export vers le cloud</strong> et l'<strong>import par QR code</strong>. L'export et l'import par fichier fonctionnent toujours.</li>
   </ul>
 
   <!-- ===================================================== -->
   <h2 id="sauvegarde">4. Où est enregistrée ma progression ?</h2>
-  <p>Chaque lettre que vous saisissez est <strong>enregistrée automatiquement dans le navigateur</strong> de l'appareil que vous utilisez (stockage local). Sont conservés pour chaque grille : les lettres saisies, vos notes, le temps écoulé, le nombre de lettres révélées et d'erreurs, et l'état (en cours / terminé).</p>
+  <p>Chaque saisie de lettre au cours du jeu <strong>enregistrée automatiquement dans le navigateur</strong> de l'appareil que vous utilisez (stockage local). Sont conservés pour chaque grille : l'état (en cours / terminé), le temps écoulé, le nombre de lettres révélées et d'erreurs. Vos réglages (options) sont aussi sauvegardés.</p>
 
   <div class="warn">
     <strong>⚠ Cette sauvegarde reste sur l'appareil.</strong>
@@ -99,13 +109,14 @@
       <li>Elle disparaît si vous <strong>effacez les données du site</strong> / l'historique, ou si vous jouez en <strong>navigation privée</strong>.</li>
       <li>Navigateurs différents (Chrome / Firefox) sur un même ordinateur = sauvegardes différentes.</li>
     </ul>
-    Pour changer d'appareil, ou simplement par précaution, utilisez <strong>Exporter / Importer</strong>.
+    Pour changer d'appareil, ou simplement par précaution, utilisez <strong>Exporter / Importer</strong>, c'est l'objet du paragraphe suivant.
   </div>
 
 
   <!-- ===================================================== -->
   <h2 id="export">5. Exporter ma progression</h2>
-  <p>Le bouton <strong>Exporter</strong> (page d'accueil, en haut à droite) crée une copie de <strong>toute</strong> votre progression (toutes les grilles de tous les recueils) dans un seul fichier compressé.</p>
+  <p><strong>Si vous ne jouez que sur un appareil, ceci ne vous concerne pas, sauf si vous souhaitez faire une sauvegarde de vos grilles</strong></p>
+  <p>Le bouton <strong>Exporter</strong> (page d'accueil, en haut à droite) crée une archive de votre progression (toutes les grilles en cours ou terminées + les options) dans un fichier compressé (format bz2).</p>
 
   <h3>a) Export vers un fichier (toujours fait)</h3>
   <p>Le fichier est téléchargé dans le dossier de téléchargements de votre appareil, avec un nom daté :</p>
@@ -113,7 +124,8 @@
   <p>Un bandeau temporaire « Saved to disk: <em>nom du fichier</em> » confirme l'opération (selon le navigateur, le téléchargement peut aussi apparaître dans sa barre de téléchargements). Conservez ce fichier où vous voulez : clé USB, messagerie, Drive, etc.</p>
 
   <h3>b) Export vers le cloud, avec lien et QR code (optionnel)</h3>
-  <p>Cochez <strong>« Exporter vers Cloud »</strong> <em>avant</em> de cliquer sur Exporter. En plus du fichier local, la sauvegarde est envoyée sur un espace en ligne et NexPlay affiche :</p>
+  <p>Ceci vous permet de passer d'un appareil à l'autre, sans clé USB, partage Gdrive ou autre. (Type de service: bucket Cloudflare gratuit)</p>
+  <p>Cochez <strong>« Exporter vers Cloud »</strong> <em>avant</em> de cliquer sur Exporter. En plus du fichier local, la sauvegarde cloud est créée et affiche :</p>
   <ul>
     <li>un <strong>QR code</strong> à scanner avec un autre appareil ;</li>
     <li>le <strong>lien</strong> de téléchargement (champ texte : un clic le sélectionne), <strong>copié automatiquement</strong> dans le presse-papiers si le navigateur l'autorise.</li>
@@ -127,8 +139,8 @@
     <ul>
       <li>Il faut être <strong>connecté à Internet</strong> (sinon : « Cloud failed: You are offline »).</li>
       <li>La taille du fichier est <strong>limitée (environ 5 Mo)</strong>. Au-delà, l'envoi est refusé et le message « Erreur durant l'export cloud » s'affiche ; le fichier local, lui, est bien créé.</li>
-      <li>Toute personne qui possède le lien peut télécharger la sauvegarde : ne le publiez pas.</li>
-      <li>Le QR code et le lien sont faits pour un transfert immédiat. Pour une archive durable, gardez le fichier local.</li>
+      <li>Toute personne qui possède le lien peut télécharger la sauvegarde.</li>
+      <li>Le QR code et le lien sont faits pour un transfert immédiat. Aucune garantie de perennité des données. Pour une archive durable, gardez le fichier local.</li>
     </ul>
   </div>
 
@@ -138,7 +150,7 @@
 
   <div class="table-scroll"><table>
     <tr><th>Case « Importer d'un QRcode »</th><th>Ce qui se passe au clic sur <em>Importer</em></th></tr>
-    <tr><td><strong>Décochée</strong> (par défaut)<br><span class="pill safe">Fonctionne hors ligne</span></td><td>Une fenêtre de sélection de fichier s'ouvre : choisissez le fichier <code>.bz2</code> (ou <code>.br</code>, <code>.zip</code>) précédemment exporté.</td></tr>
+    <tr><td><strong>Décochée</strong> (par défaut)<br><span class="pill safe">Fonctionne hors ligne</span></td><td>Une fenêtre de sélection de fichier s'ouvre : choisissez le fichier <code>.bz2</code> précédemment exporté.</td></tr>
     <tr><td><strong>Cochée</strong><br><span class="pill">Nécessite Internet</span></td><td>Une fenêtre « Scanner un QRCode avec la caméra ou un screenshot » s'ouvre. Présentez la caméra devant le QR code affiché sur l'autre appareil, <em>ou</em> chargez une image/capture d'écran contenant le QR code. Le fichier est alors téléchargé depuis le lien et importé. Le bouton <em>Abandon</em> ferme le lecteur.</td></tr>
   </table></div>
 
@@ -146,11 +158,11 @@
 
   <div class="warn">
     <strong>Que devient ce que j'ai déjà joué sur cet appareil ?</strong><br>
-    L'import <strong>fusionne</strong> : les grilles présentes dans la sauvegarde <strong>remplacent</strong> les versions locales de ces mêmes grilles ; les autres grilles de l'appareil ne sont pas touchées. Si vous avez avancé la même grille sur les deux appareils, c'est donc la version importée qui l'emporte. Au moindre doute, faites d'abord un <strong>Exporter</strong> sur l'appareil de destination.
+    L'import <strong>fusionne</strong> : les grilles présentes dans la sauvegarde <strong>remplacent</strong> les versions locales de ces mêmes grilles ; les autres grilles ne sont pas touchées. Si vous avez avancé la même grille sur les deux appareils, c'est donc la version importée qui l'emporte. Au moindre doute, faites d'abord un <strong>Exporter</strong> sur l'appareil de destination.
   </div>
 
   <div class="note">
-    <strong>Si vous avez seulement le lien</strong> (reçu par message, par exemple) : ouvrez-le dans le navigateur, le fichier <code>.bz2</code> est téléchargé ; revenez ensuite à NexPlay et importez-le par fichier (case QR décochée).
+    <strong>Si vous avez seulement le lien</strong> (reçu par message, par exemple) : ouvrez-le dans le navigateur, le fichier <code>.bz2</code> est téléchargé ; revenez ensuite à la page d'acceuil et importez-le par fichier (case QR décochée).
   </div>
 
   <!-- ===================================================== -->
@@ -165,7 +177,7 @@
     </div>
     <ol class="steps">
       <li>Sur l'ordinateur : cochez <strong>Exporter vers Cloud</strong>, cliquez sur <strong>Exporter</strong>. Le QR code s'affiche.</li>
-      <li>Sur le téléphone, ouvrez NexPlay, cochez <strong>Importer d'un QRcode</strong>, touchez <strong>Importer</strong> et autorisez l'accès à la caméra.</li>
+      <li>Sur le téléphone, ouvrez l'url d'entrée, cochez <strong>Importer d'un QRcode</strong>, touchez <strong>Importer</strong> et autorisez l'accès à la caméra.</li>
       <li>Visez le QR code sur l'écran de l'ordinateur. Attendez « Import terminé », puis validez : la page se recharge avec votre progression.</li>
     </ol>
   </div>
@@ -215,7 +227,7 @@
   <details>
     <summary><strong>Mon import a échoué, pourquoi ?</strong></summary>
     <ul>
-      <li><em>« Le format de fichier doit être zip, bz2, br »</em> : le fichier choisi n'est pas une sauvegarde NexPlay.</li>
+      <li><em>« Le format de fichier doit être bz2 »</em> : le fichier choisi n'est pas une sauvegarde compatible.</li>
       <li><em>« Failed to process backup file »</em> : fichier corrompu ou incomplet (téléchargement interrompu ?).</li>
       <li>En mode QR code : vérifiez la connexion, l'autorisation de la caméra et que le QR code est net et entier.</li>
     </ul>
@@ -234,7 +246,7 @@
   </details>
 
   <footer>
-    <a href="../nexplay.html">← Retour aux mots croisés</a> ·
+    <a href="../nexplay">← Retour aux mots croisés</a> ·
     <a href="aide-bureau.html">Aide ordinateur</a> ·
     <a href="aide-mobile.html">Aide mobile</a>
   </footer>
