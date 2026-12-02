@@ -51,7 +51,8 @@ reminder cell structure:
 const CONFIGURABLE_SETTINGS = [
   "skip_filled_letters", "arrow_direction", "space_bar", "tab_key",
   "timer_autostart", "dark_mode_enabled", "gray_completed_clues",
-  "confetti_enabled", "autosave", "autocheck", "display_cn", "displayCheatMarks", "disableCheats"
+  "confetti_enabled", "autosave", "autocheck", "display_cn", "displayCheatMarks", "disableCheats",
+  "key_reveal_letter", "key_reveal_word", "key_reveal_word_free"
 ];
 
 // Since DarkReader is an external library, make sure it exists
@@ -149,6 +150,10 @@ function setupPWAInstallButton(btn) {
       autocheck: true,
       displayCheatMarks: false,
       disableCheats: false,
+      // Keyboard shortcuts for "reveal" (user-redefinable in Settings). Format: "Ctrl+Alt+Shift+Meta+Key"
+      key_reveal_letter: 'Insert',          // reveal letter  (counts as cheat)
+      key_reveal_word: 'Ctrl+Insert',       // reveal word    (counts as cheat)
+      key_reveal_word_free: 'Shift+Insert', // reveal word    (does NOT count as cheat)
       autosave: true,
       display_cn: false,
       min_sidebar_clue_width: 220
@@ -165,6 +170,56 @@ function setupPWAInstallButton(btn) {
     var SKIP_RIGHT = 'right';
     var STORAGE_KEY = 'crossword_nexus_savegame';
     var SETTINGS_STORAGE_KEY = 'crossword_nexus_settings';
+
+    // ---- Redefinable "reveal" shortcuts -------------------------------------
+    const DEFAULT_REVEAL_KEYS = {
+      key_reveal_letter: 'Insert',
+      key_reveal_word: 'Ctrl+Insert',
+      key_reveal_word_free: 'Shift+Insert'
+    };
+    const REVEAL_KEY_NAMES = Object.keys(DEFAULT_REVEAL_KEYS);
+    // keys usable WITHOUT Ctrl/Alt/Meta (alone or with Shift); others would clash with typing/navigation
+    const BARE_ALLOWED_KEYS = new Set(['Insert', 'F2', 'F3', 'F4', 'F6', 'F7', 'F8', 'F9', 'F10', 'PageUp', 'PageDown', 'Pause']);
+    // combos used by the solver itself or by the browser/OS (cannot be reliably captured)
+    const RESERVED_COMBOS = new Set(['Ctrl+.', 'Meta+.', 'Ctrl+C', 'Ctrl+V', 'Ctrl+X', 'Ctrl+A', 'Ctrl+Z', 'Ctrl+Y',
+      'Ctrl+W', 'Ctrl+T', 'Ctrl+N', 'Ctrl+Q', 'Ctrl+R', 'Ctrl+P', 'Ctrl+S', 'Ctrl+F', 'Ctrl+L', 'Ctrl+D', 'Ctrl+Tab',
+      'Meta+C', 'Meta+V', 'Meta+X', 'Meta+A', 'Meta+Z', 'Meta+W', 'Meta+T', 'Meta+N', 'Meta+Q', 'Meta+R', 'Meta+P',
+      'Meta+S', 'Meta+F', 'Meta+L', 'Meta+D', 'Alt+F4', 'Alt+Tab']);
+    const MODIFIER_KEYS = new Set(['Control', 'Shift', 'Alt', 'Meta', 'AltGraph', 'OS']);
+
+    /** Keyboard event -> canonical combo string, e.g. "Ctrl+Shift+Insert" (null if only a modifier was pressed) */
+    function eventToCombo(e) {
+      if (MODIFIER_KEYS.has(e.key)) return null;
+      let k = e.key;
+      // Use e.key (follows the user's layout, e.g. AZERTY), NOT e.code (physical QWERTY position).
+      if (k === ' ') k = 'Space';
+      else if (k && k.length === 1 && /[A-Za-z0-9]/.test(k)) k = k.toUpperCase();
+      else if (k && k.length === 1 && !/[ -~]/.test(k) && e.code && /^Key[A-Z]$/.test(e.code)) k = e.code.slice(3); // e.g. macOS Option+letter gives a symbol: fall back to the physical key
+      else if (k && k.length === 1) k = k.toUpperCase();
+      const mods = [];
+      if (e.ctrlKey) mods.push('Ctrl');
+      if (e.altKey) mods.push('Alt');
+      if (e.shiftKey) mods.push('Shift');
+      if (e.metaKey) mods.push('Meta');
+      return mods.concat(k).join('+');
+    }
+
+    /** Returns null if combo is acceptable, otherwise a reason code */
+    function validateRevealCombo(combo) {
+      const parts = combo.split('+');
+      const key = parts[parts.length - 1] === '' ? '+' : parts[parts.length - 1];
+      const mods = parts.slice(0, -1);
+      const strong = mods.includes('Ctrl') || mods.includes('Alt') || mods.includes('Meta');
+      if (!strong && !BARE_ALLOWED_KEYS.has(key)) return 'bare';
+      if (RESERVED_COMBOS.has(combo)) return 'reserved';
+      return null;
+    }
+
+    const COMBO_LABELS_FR = { Ctrl: 'Ctrl', Alt: 'Alt', Shift: 'Maj', Meta: '⌘/Win', Insert: 'Inser', Space: 'Espace', PageUp: 'Page↑', PageDown: 'Page↓' };
+    function comboLabel(combo) {
+      if (window.currentLang !== 'fr') return combo;
+      return combo.split('+').map(p => COMBO_LABELS_FR[p] || p).join(' + ');
+    }
 
     /*const PUZZLE_STORAGE_VERSION = 'v3';  // bump this anytime you change the structure*/
 
@@ -2848,6 +2903,30 @@ function setupPWAInstallButton(btn) {
           return;
         }
 
+        // User-redefinable "reveal" shortcuts (default: Insert / Ctrl+Insert / Shift+Insert)
+        // Cheap guard: without Ctrl/Alt/Meta, only BARE_ALLOWED_KEYS can match a shortcut
+        // (see validateRevealCombo) -> skip combo building for ordinary typing.
+        if (e.ctrlKey || e.altKey || e.metaKey || BARE_ALLOWED_KEYS.has(e.key)) {
+          const combo = eventToCombo(e);
+          if (combo) {
+            const cfg = this.config;
+            let handled = true;
+            if (combo === (cfg.key_reveal_letter || DEFAULT_REVEAL_KEYS.key_reveal_letter)) {
+              if (!cfg.disableCheats) this.check_reveal('letter', 'reveal');
+            } else if (combo === (cfg.key_reveal_word || DEFAULT_REVEAL_KEYS.key_reveal_word)) {
+              if (!cfg.disableCheats) this.check_reveal('word', 'reveal');
+            } else if (combo === (cfg.key_reveal_word_free || DEFAULT_REVEAL_KEYS.key_reveal_word_free)) {
+              if (!cfg.disableCheats) this.check_reveal('word', 'reveal', true); // 3rd param: skipCheat
+            } else {
+              handled = false;
+            }
+            if (handled) {
+              e.preventDefault();
+              return;
+            }
+          }
+        }
+
         // to prevent event propagation for specified keys
         var prevent = [35, 36, 37, 38, 39, 40, 32, 46, 8, 9, 13].indexOf(e.keyCode) >= 0;
 
@@ -2940,16 +3019,6 @@ function setupPWAInstallButton(btn) {
                 var rebus_entry = prompt('Rebus entry', '');
                 this.hiddenInputChanged(rebus_entry);
               }
-            }
-            break;
-          case 45:            // insert -- reveal letter
-            if (this.config.disableCheats) break;
-            if (e.shiftKey) { // SHIFT insert -- reveal word, BUT do not count as cheat : typing accelerator
-                this.check_reveal( 'word', 'reveal', true); // 3rd parameter will be treated NOT as event but as boolean skipCheat = true
-            } else if (e.ctrlKey) { // CTRL insert : real cheating.
-                this.check_reveal( 'word', 'reveal');
-            } else {
-                this.check_reveal( 'letter', 'reveal');
             }
             break;
           case 46: // delete
@@ -3601,6 +3670,100 @@ function setupPWAInstallButton(btn) {
       }
 
 
+      /** HTML of the "reveal shortcuts" settings block (desktop only) */
+      _revealKeysSettingsHTML(lang) {
+        if (IS_MOBILE) return '';
+        const T = lang === 'fr' ? {
+          title: "Raccourcis clavier des aides",
+          letter: "Révéler la lettre (compte comme révélé)",
+          word: "Révéler le mot (compte comme révélé)",
+          free: "Révéler le mot, SANS compter comme révélé",
+          hint: "Cliquez dans la case puis appuyez sur la combinaison voulue.",
+          reset: "Rétablir les valeurs par défaut"
+        } : {
+          title: "Reveal keyboard shortcuts",
+          letter: "Reveal letter (counts as cheat)",
+          word: "Reveal word (counts as cheat)",
+          free: "Reveal word, NOT counted as cheat",
+          hint: "Click in the box, then press the key combination you want.",
+          reset: "Restore defaults"
+        };
+        const row = (name, label) => `
+            <div class="settings-option">
+              <label class="settings-label">${label}<br>
+                <input type="text" readonly class="key-capture" data-key-name="${name}" style="cursor:pointer;min-width:12em;text-align:center">
+              </label>
+            </div>`;
+        return `
+          <div class="settings-setting cw-disable-me" id="reveal-keys-block">
+            <div class="settings-description">${T.title}</div>
+            ${row('key_reveal_letter', T.letter)}
+            ${row('key_reveal_word', T.word)}
+            ${row('key_reveal_word_free', T.free)}
+            <div class="settings-option">
+              <small>${T.hint}</small><br>
+              <small id="key-capture-msg" style="color:#c53030"></small><br>
+              <button type="button" id="key-capture-reset" class="cw-button">${T.reset}</button>
+            </div>
+          </div>`;
+      }
+
+      /** Wire up the "reveal shortcuts" inputs inside the settings modal */
+      _initRevealKeysSettings() {
+        const wrapper = this.root.find('.settings-wrapper').get(0);
+        if (!wrapper) return;
+        const inputs = wrapper.querySelectorAll('.key-capture');
+        if (!inputs.length) return;
+        const msgEl = wrapper.querySelector('#key-capture-msg');
+        const fr = window.currentLang === 'fr';
+        const say = (m) => { if (msgEl) msgEl.textContent = m; };
+        const refresh = () => inputs.forEach(inp => {
+          inp.value = comboLabel(this.config[inp.dataset.keyName] || DEFAULT_REVEAL_KEYS[inp.dataset.keyName]);
+        });
+        refresh();
+
+        inputs.forEach(inp => {
+          const stop = (e) => e.stopPropagation(); // keep the solver's own key handlers out of this
+          inp.addEventListener('keyup', stop);
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Tab' || e.key === 'Escape') return; // allow leaving the field
+            e.preventDefault();
+            e.stopPropagation();
+            const combo = eventToCombo(e);
+            if (!combo) return; // only a modifier so far
+            const reason = validateRevealCombo(combo);
+            if (reason) {
+              say(fr
+                ? (reason === 'bare'
+                    ? "Combinaison refusée : utilisez Inser, F2-F4, F6-F10, Page↑/↓, ou une combinaison avec Ctrl / Alt."
+                    : "Combinaison refusée : réservée par le jeu ou le navigateur.")
+                : (reason === 'bare'
+                    ? "Rejected: use Insert, F2-F4, F6-F10, PageUp/Down, or a combination with Ctrl / Alt."
+                    : "Rejected: reserved by the game or the browser."));
+              return;
+            }
+            const other = REVEAL_KEY_NAMES.find(n => n !== inp.dataset.keyName &&
+              (this.config[n] || DEFAULT_REVEAL_KEYS[n]) === combo);
+            if (other) {
+              say(fr ? "Combinaison déjà utilisée par une autre aide." : "Already used by another reveal action.");
+              return;
+            }
+            say('');
+            this.config[inp.dataset.keyName] = combo;
+            inp.value = comboLabel(combo);
+            this.saveSettings();
+          });
+        });
+
+        const resetBtn = wrapper.querySelector('#key-capture-reset');
+        if (resetBtn) resetBtn.addEventListener('click', () => {
+          Object.assign(this.config, DEFAULT_REVEAL_KEYS);
+          say('');
+          refresh();
+          this.saveSettings();
+        });
+      }
+
       openSettings() {
         // Create a modal box
         var settingsHTML = `
@@ -3688,6 +3851,7 @@ function setupPWAInstallButton(btn) {
             </div>
           </div>
 
+          ${this._revealKeysSettingsHTML('en')}
           <!-- Miscellaneous -->
           <div class="settings-setting">
             <div class="settings-description">
@@ -3836,6 +4000,7 @@ function setupPWAInstallButton(btn) {
             </div>
           </div>
 
+          ${this._revealKeysSettingsHTML('fr')}
           <!-- Miscellaneous -->
           <div class="settings-setting">
             <div class="settings-description">
@@ -3924,6 +4089,7 @@ function setupPWAInstallButton(btn) {
             document.getElementById(cc.id)['checked'] = this.config[cc.name];
           }
         }
+        this._initRevealKeysSettings();
         // Add a listener for change event:
         this.root
         .find('.settings-wrapper')
