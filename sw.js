@@ -1,5 +1,5 @@
 // CRITICAL: You MUST change this string (e.g., v3, v4) every time you deploy a new update!
-const CACHE_NAME = "nexplay-2026-11-22-1445095";
+const CACHE_NAME = "nexplay-2026-12-02-3599359";
 
 const ASSETS = [
   "/",

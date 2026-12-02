@@ -10,7 +10,7 @@
 <body>
 <header class="topbar">
   <div class="wrap">
-    <div class="brand"><a href="../nexplay.html">🧩 NexPlay · Aide</a></div>
+    <div class="brand"><a href="../nexplay.html">🧩 Aide</a></div>
     <nav class="tabs" aria-label="Pages d'aide">
       <a href="aide.html">Fonctionnement</a>
       <a href="aide-bureau.html" aria-current="page">Ordinateur</a>
@@ -21,7 +21,7 @@
 
 <main class="wrap">
   <h1>🖥️ Jouer sur ordinateur</h1>
-  <p class="lead">Navigateurs: Firefoxi, Chrome (<em>NB: Safari non testé: pas d'appareil Apple</em>) . Avec clavier, souris/pad. Les options et aides à la résolution. Les raccourcis clavier pour éviter la souris.</p>
+  <p class="lead">Navigateurs: Firefox, Chrome (<em>NB: Safari non testé: pas d'appareil Apple</em>) . Avec clavier, souris/pad. Les options et aides à la résolution. Les raccourcis clavier pour éviter la souris.</p>
 
   <div class="toc">
     <strong>Sommaire</strong>
@@ -69,7 +69,7 @@
     <tr><td><kbd>⌫</kbd> Retour arrière</td><td>Efface la case active <strong>puis recule</strong> d'une case.</td></tr>
     <tr><td><kbd>Suppr</kbd></td><td>Efface la case active <strong>sans bouger</strong>.</td></tr>
     <tr><td><kbd>Espace</kbd></td><td>Selon l'option « Touche ESPACE » : <em>efface la case et avance</em> (par défaut) ou <em>change de direction</em> (horizontal ⇄ vertical).</td></tr>
-    <tr><th style="width:34%">Aides</th><th>Ces 3 raccourcis peuvent être désactivés via le menu option</th></tr>
+    <tr><th style="width:34%">Aides</th><th><p>&#128161;A savoir: Ces 3 raccourcis peuvent être <strong>redéfinis</strong> s'ils ne conviennent pas, voire désactivés via le menu <em>options</em>.</p></th></tr>
     <tr><td><kbd>Inser</kbd></td><td>Révèle la <strong>lettre</strong> de la case active.</td></tr>
     <tr><td><kbd>Ctrl</kbd> + <kbd>Inser</kbd></td><td>Révèle le <strong>mot</strong> en cours. Compte comme révélé</td></tr>
     <tr><td><kbd>⇧ Maj</kbd> + <kbd>Inser</kbd></td><td>Révèle le <strong>mot</strong> en cours, « accélérateur de frappe » si vous êtes sûr de vous. (ne compte pas comme révélé)</td></tr>
@@ -102,7 +102,7 @@
   <div class="side">
     <figure>
       <img src="img/desktop-check-menu.png" alt="Menu Vérifier : Lettre, Mot, Grille" loading="lazy">
-      <figcaption>Menu <strong>Vérifier</strong> : marque en rouge les lettres fausses.</figcaption>
+      <figcaption>Menu <strong>Vérifier</strong> : les lettres fausses sont barrées.</figcaption>
     </figure>
     <figure>
       <img src="img/desktop-reveal-menu.png" alt="Menu Révéler : Lettre, Mot, Grille" loading="lazy">
@@ -126,7 +126,7 @@
     <tr><td><kbd>⇧ Maj</kbd> + <kbd>Inser</kbd></td><td>Révèle le <strong>mot</strong> en cours, « accélérateur de frappe ».</td><td class="c"><span class="pill safe">Non</span></td></tr>
   </table></div>
   <div class="note">
-    <strong>À quoi sert <kbd>Maj</kbd> + <kbd>Inser</kbd> ?</strong> Vous connaissez un mot mais ne voulez pas le taper (nom long, mot déjà vu ailleurs…) : ce raccourci le saisit pour vous <em>sans</em> vous compter une triche. À utiliser honnêtement !<br>
+    <strong>À quoi sert <kbd>Maj</kbd> + <kbd>Inser</kbd> ?</strong> Vous connaissez un mot mais ne voulez pas le taper (nom long, mot déjà vu ailleurs…) : ce raccourci le saisit pour vous <em>sans</em> vous compter une triche. Si vous êtes sur de vous !<br>
     Votre clavier n'a pas de touche <kbd>Inser</kbd> (ordinateurs portables) ? <strong>Redéfinissez ces trois raccourcis</strong> dans <a href="#raccourcis-aides">Options › Raccourcis clavier des aides</a>, ou utilisez le menu <em>Révéler</em>.
   </div>
   <p>Un mot qui contient déjà des lettres justes ne compte que pour les lettres qui étaient fausses ou vides.</p>
@@ -206,10 +206,9 @@
     <tr><td><strong>Démarrer chrono à l'ouverture du jeu</strong></td><td>Le chrono se déclenche dès que la grille s'affiche. Sinon, lancez-le vous-même en cliquant dessus.</td></tr>
     <tr><td><strong>Effet Confetti à la fin</strong></td><td>Animation de confettis quand la grille est terminée.</td></tr>
     <tr><td><strong>Vérif AUTO (🅰️)</strong></td><td>Même réglage que la case « Vérif. auto » de la barre : chaque lettre fausse est signalée dès la frappe et le curseur ne bouge pas.</td></tr>
-    <tr><td><strong>Afficher N° d'indices (style anglo-saxon)</strong></td><td>Affiche en petit, dans le coin de chaque case de départ de mot, le numéro de la définition (comme dans un journal papier). Désactivé par défaut : la grille reste épurée.</td></tr>
-    <tr><td><strong>Désactiver tout moyen d'aide</strong></td><td>Mode « puriste » : les menus <em>Vérifier</em> et <em>Révéler</em>, la Vérif. auto et les raccourcis <kbd>Inser</kbd> sont désactivés. Idéal pour un défi honnête ou pour un enfant tenté de tricher.</td></tr>
-    <tr><td><strong>Affichage Erreurs/Révélés dans la grille</strong></td><td>Marque dans la grille les cases révélées ou fausses, pour visualiser vos « tricheries ». <em>Fonctionne lorsque la Vérif. auto est active.</em></td></tr>
-    <tr><td><strong>Autosave Crossword (↕️)</strong></td><td>Visible uniquement si un serveur de sauvegarde est configuré : envoie la grille en cours vers ce serveur à chaque modification. La sauvegarde locale (dans le navigateur) est toujours active, quoi qu'il arrive.</td></tr>
+    <tr><td><strong>Afficher N° d'indices (style anglo-saxon)</strong></td><td>Affiche en petit, dans le coin de chaque case de départ de mot, le numéro de la définition. Désactivé par défaut, et pas optimal sur écran de téléphone.</td></tr>
+    <tr><td><strong>Désactiver tout moyen d'aide</strong></td><td>Les menus <em>Vérifier</em> et <em>Révéler</em>, la Vérif. auto et les raccourcis <kbd>Inser</kbd> etc... sont désactivés. Pour les puristes !</td></tr>
+    <tr><td><strong>Affichage Erreurs/Révélés dans la grille</strong></td><td>Marque dans la grille les cases (petit triangle rouge) révélées et les erreurs (triangle orange). <em>Fonctionne lorsque la Vérif. auto est active.</em></td></tr>
     <tr><td><strong>Mode sombre</strong></td><td>Thème sombre pour jouer le soir.</td></tr>
   </table></div>
 

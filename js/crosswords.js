@@ -2904,7 +2904,9 @@ function setupPWAInstallButton(btn) {
         }
 
         // User-redefinable "reveal" shortcuts (default: Insert / Ctrl+Insert / Shift+Insert)
-        {
+        // Cheap guard: without Ctrl/Alt/Meta, only BARE_ALLOWED_KEYS can match a shortcut
+        // (see validateRevealCombo) -> skip combo building for ordinary typing.
+        if (e.ctrlKey || e.altKey || e.metaKey || BARE_ALLOWED_KEYS.has(e.key)) {
           const combo = eventToCombo(e);
           if (combo) {
             const cfg = this.config;
