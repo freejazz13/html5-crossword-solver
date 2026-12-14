@@ -10,7 +10,7 @@
 <body>
 <header class="topbar">
   <div class="wrap">
-    <div class="brand"><a href="../nexplay">🧩 Retour</a></div>
+    <div class="brand"><a href="../nexplay.html">🧩 Retour</a></div>
     <nav class="tabs" aria-label="Pages d'aide">
       <a href="aide.html" aria-current="page">Fonctionnement</a>
       <a href="aide-bureau.html">Ordinateur</a>
@@ -23,6 +23,7 @@
   <h1>Présentation</h1>
   <div class="justified-text">
   Pouvoir retrouver dans un navigateur les grilles de vos auteurs favoris ? Des sites ou applications existent certes, mais sont souvent payantes et les grilles extrêmement médiocres surtout depuis l'arrivée de l'IA.
+  Donc une offre globalement très pauvre pour les grilles francophones en ligne.
   Cette page tente modestement d'y remédier, vous permettant de jouer sur tout type d'appareil et de navigateur. Adapté du player open source d'Alex Boisvert, voir:
   
   <a href="https://github.com/crosswordnexus/html5-crossword-solver" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
@@ -117,9 +118,9 @@ Résumé pour les impatients:<br>
 
 
   <!-- ===================================================== -->
-  <h2 id="export">5. Exporter ma progression</h2>
+  <h2 id="export">5. Exporter vos grilles</h2>
   <p><strong>Si vous ne jouez que sur un appareil, ceci ne vous concerne pas, sauf si vous souhaitez faire une sauvegarde de vos grilles.</strong></p>
-  <p>Le bouton <strong>Exporter</strong> (page d'accueil, en haut à droite) crée une archive de votre progression (toutes les grilles en cours ou terminées + les options) dans un fichier compressé (format bz2).</p>
+  <p>Le bouton <strong>Exporter</strong> (page d'accueil, en haut à droite) crée une archive de votre progression (toutes les grilles en cours ou terminées + les options) dans un fichier compressé (format bz2: meilleur ratio de compression).</p>
 
   <h3>a) Export vers un fichier (toujours fait)</h3>
   <p>Le fichier est téléchargé dans le dossier de téléchargements de votre appareil, avec un nom daté :</p>
@@ -148,7 +149,7 @@ Résumé pour les impatients:<br>
   </div>
 
   <!-- ===================================================== -->
-  <h2 id="import">6. Importer une progression</h2>
+  <h2 id="import">6. Importer vos grilles</h2>
   <p>Le bouton <strong>Importer</strong> restaure une sauvegarde. Deux modes, selon la case <strong>« Importer d'un QRcode »</strong> :</p>
 
   <div class="table-scroll"><table>
@@ -160,8 +161,13 @@ Résumé pour les impatients:<br>
   <p>Dans les deux cas, un message « Import terminé, OK pour recharger » apparaît ; après validation, la page se recharge : vos pastilles d'avancement sont à jour.</p>
 
   <div class="warn">
-    <strong>Que devient ce que j'ai déjà joué sur cet appareil ?</strong><br>
-    L'import <strong>fusionne</strong> : les grilles présentes dans la sauvegarde <strong>remplacent</strong> les versions locales de ces mêmes grilles ; les autres grilles ne sont pas touchées. Si vous avez avancé la même grille sur les deux appareils, c'est donc la version importée qui l'emporte. Au moindre doute, faites d'abord un <strong>Exporter</strong> sur l'appareil de destination.
+    <strong>Que devient ce que j'ai déjà joué sur cet appareil suite à l'import ?</strong><br>
+    L'import ne supprime pas de grille. Il contient les grilles terminées, et en cours (l'état), ainsi que les options de réglage.
+    <ul>
+            <li><strong>Grille en cours</strong> : Si présente dans l'import, la version importée remplace la version locale (<strong>même si celle-ci était plus avancée</strong>). Sinon, la version locale est conservée.</li>
+      <li><strong>Grille terminée</strong> : Si présente dans l'import, La version importée l'emporte: la grille peut donc repasser à l'état «&nbsp;en&nbsp;cours&nbsp;» ; sinon, la version locale est conservée.</li>
+    </ul>
+    Vos <strong>préférences</strong> sont aussi remplacées par celles de la sauvegarde. En cas de doute, faites d'abord un <strong>«Exporter»</strong> sur l'appareil de destination.
   </div>
 
   <div class="note">
@@ -245,7 +251,7 @@ Résumé pour les impatients:<br>
   </details>
   <details>
     <summary><strong>Puis-je jouer mes propres grilles ?</strong></summary>
-    <p>Oui. L'accès direct via <a href="https://laclos.xwords.top">laclos.xwords.top</a>  vous permet d'ouvrir vos fichiers perso. De même, dans une grille ouverte, le menu <em>Grille › Open…</em> permet d'ouvrir un fichier PUZ, JPZ, XML, CFP ou iPUZ depuis votre appareil.</p>
+    <p>Oui. L'accès direct via l'url <a href="https://laclos.xwords.top">laclos.xwords.top</a>  vous permet d'ouvrir vos fichiers perso. De même, dans une grille ouverte, le menu <em>Grille › Open…</em> permet d'ouvrir un fichier PUZ, JPZ, XML, CFP ou iPUZ depuis votre appareil.</p>
   </details>
   <details>
     <summary><strong>Où sont les explications pour jouer ?</strong></summary>
