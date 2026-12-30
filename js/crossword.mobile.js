@@ -538,7 +538,7 @@ $(document).ready(function () {
                     <div style="padding-left: 2px; z-index: 2;">
                         <span id="switchListGrid" style="cursor: pointer; user-select: none; font-size: 1em; padding: 4px;">📄</span>
                     </div>
-                    <span id="this-word-letters-mobile" style=" position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; letter-spacing: 2px; font-weight: bold; z-index: 1; text-align: center; "></span>
+                    <span id="this-word-letters-mobile" style="cursor: pointer; position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; letter-spacing: 2px; font-weight: bold; z-index: 1; text-align: center; "></span>
                   </div>`;
 
      // Inject it into your target element

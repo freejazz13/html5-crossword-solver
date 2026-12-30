@@ -1800,7 +1800,8 @@ function setupPWAInstallButton(btn) {
         // PRINTER
         this.print_btn.on('click', (e) => this.printPuzzle(e));
         // click on the current entry display toggles reversed letter order
-        $('#this-word-letters, #this-word-letters-mobile').css('cursor', 'pointer').on('click', () => {
+        // delegated: the mobile span is created later by crossword.mobile.js
+        $(document).off('click.reverseLetters').on('click.reverseLetters', '#this-word-letters, #this-word-letters-mobile', () => {
           this.reverseLetters = !this.reverseLetters;
           const w = this.currentWordString || "";
           const shown = this.reverseLetters ? [...w].reverse().join("") : w;

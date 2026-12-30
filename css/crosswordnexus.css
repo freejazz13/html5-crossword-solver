@@ -35,6 +35,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
   font-size: 16px;
 }
 #this-word-letters {
+  cursor: pointer;
   /*background-color: #ffeb3f;*/
   /* background: var(--button-bg-color);*/
   background: var(--clue-active-color);
