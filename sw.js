@@ -14,7 +14,7 @@ javascript:(async()=>{
 */
 
 // CRITICAL: You MUST change this string (e.g., v3, v4) every time you deploy a new update!
-const CACHE_NAME = "master-2026-12-02-1745929";
+const CACHE_NAME = "master-2026-12-30-1086269";
 
 const ASSETS = [
     "./",

@@ -1799,6 +1799,13 @@ function setupPWAInstallButton(btn) {
 
         // PRINTER
         this.print_btn.on('click', (e) => this.printPuzzle(e));
+        // click on the current entry display toggles reversed letter order
+        $('#this-word-letters, #this-word-letters-mobile').css('cursor', 'pointer').on('click', () => {
+          this.reverseLetters = !this.reverseLetters;
+          const w = this.currentWordString || "";
+          const shown = this.reverseLetters ? [...w].reverse().join("") : w;
+          $('#this-word-letters, #this-word-letters-mobile').text(shown);
+        });
 
         // CLEAR
         this.clear_btn.on(
@@ -2109,12 +2116,19 @@ function setupPWAInstallButton(btn) {
              }).join("");
           //console.log(wordString); 
           // display in header space:
-          $('#this-word-letters').text(wordString);
-          $('#this-word-letters-mobile').text(wordString);
+          this.currentWordString = wordString;
+          const shown = this.reverseLetters ? [...wordString].reverse().join("") : wordString;
+          $('#this-word-letters').text(shown);
+          $('#this-word-letters-mobile').text(shown);
       }
 
       setActiveWord(word) {
         if (word) {
+          // reversed display is one-shot: back to normal when the word changes
+          const r0 = word.cell_ranges[0], rn = word.cell_ranges[word.cell_ranges.length - 1];
+          const wordKey = `${r0.x},${r0.y}-${rn.x},${rn.y}`;
+          if (wordKey !== this.lastWordKey) this.reverseLetters = false;
+          this.lastWordKey = wordKey;
           this.showCurrentWordStateAsString(word);
           this.setSelectedWord(word);
 
